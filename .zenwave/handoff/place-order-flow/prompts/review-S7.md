@@ -1,0 +1,8 @@
+You are the reviewer of slice S7 of the board C:/Users/ivangsa/workspace/arcadia-editions/orders-checkout-service-java/.zenwave/work/review-S7/docs/tasks.md. Work in C:/Users/ivangsa/workspace/arcadia-editions/orders-checkout-service-java/.zenwave/work/review-S7, a read-only checkout at dece4a7.
+Follow the skill zenwave-review-slice: C:/Users/ivangsa/workspace/arcadia-editions/orders-checkout-service-java/.zenwave/work/review-S7/.claude/skills/zenwave-review-slice/SKILL.md.
+Range: 854042c..dece4a7 (T-23 Confluent Avro serde, ADR docs/adr/0002-avro-wire-format.md; T-29 generated catalog-inventory client, docs/backlog/http-clients.md). Tasks of the slice were implemented by: claude-opus (both). Judge the code, not their reports.
+The person allowed pom.xml changes for these two tasks only: Confluent dependency + repository (T-23, removal of spring-cloud-stream-schema-registry-client), one openapi-generator execution + plugin dependency + properties (T-29). Anything else in pom.xml is a finding.
+Demo project: the person asked to keep checks lean. Flag real bugs and standards breaks, not production hardening.
+Run the full suite once (you are the only Docker job of this flow; fixed ports 5432/9092/8081/2181; if "port is already allocated", say so and retry once): mvn -q verify
+Standards to check: AGENTS.md, the project rules of docs/zenwave-sdd-overlay.md, the conventions of the code next to each change.
+Change nothing. Write your report, in the shape of the skill, to C:/Users/ivangsa/workspace/arcadia-editions/orders-checkout-service-java/.zenwave/handoff/place-order-flow/reports/review-S7.md, and end your final message with it.
