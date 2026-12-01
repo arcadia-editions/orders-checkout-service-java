@@ -1,6 +1,6 @@
 # HTTP clients for synchronous calls
 
-Taken up by T-29 (place-order-flow board, S7), 2026-11-26. Was: manual task.
+Record of the Catalog Inventory client (built by T-29 of the place-order-flow board).
 
 ## Why
 
@@ -10,46 +10,27 @@ for the result:
 - `startOrderCheckout` calls `reserveStock` (`POST /inventory/reservations/reserve`): `StockReservedResult` or `StockUnavailableResult`.
 - `confirmOrder` calls `confirmStockReservation` (`POST /inventory/reservations/confirm`): `StockReservationConfirmedResult` or `StockReservationNotHeldResult`.
 
-Today these calls are `TODO`s (or don't exist yet, before generation). The contract is
+The contract is
 [`catalog-inventory-api/openapi.yml`](https://github.com/arcadia-editions/catalog-inventory-api/blob/main/openapi.yml).
 
-## What to do
+**Done (T-29).**
 
-1. **Generate the client interfaces.** Add a second `openapi-generator-maven-plugin` execution to `pom.xml`
-   (id `generate-catalog-inventory-client`), next to the existing one:
-   - properties: `<catalog-inventory.openapi.inputSpec>https://raw.githubusercontent.com/arcadia-editions/catalog-inventory-api/refs/heads/main/openapi.yml</catalog-inventory.openapi.inputSpec>`,
-     `<catalogInventoryClientPackage>${basePackage}.clients.inventory</catalogInventoryClientPackage>`;
-   - `generatorName` `spring`, `library` `spring-http-interface` (Spring `@HttpExchange` interfaces, no implementation);
-   - `apiPackage` `${catalogInventoryClientPackage}`, `modelPackage` `${catalogInventoryClientPackage}.dtos`, `modelNameSuffix` `DTO`;
-   - `generateSupportingFiles` `false`, `useTags` `true`, `openApiNullable` `false`, `documentationProvider` `none`,
-     `useJakartaEe` `true`, same `typeMappings` as the server execution;
-   - `operationIds` / `apisToGenerate` limited to what this service calls: `reserveStock`, `confirmStockReservation`.
+## What was built
 
-   Generated into `target/` like the rest: never edit.
+1. **Generated client interface.** A second `openapi-generator-maven-plugin` execution in `pom.xml`
+   (`generate-catalog-inventory-client`) reads `openapi.yml` from the released catalog-inventory API jar
+   (`catalog-inventory-api.version`, 0.2.0; plugin dependency, on the classpath), never `refs/heads/main`.
+   `spring-http-interface`, `FILTER=operationId:reserveStock|confirmStockReservation`, `modelNameSuffix` `DTO`.
+   Package: `${basePackage}.clients.inventory`. Generated into `target/`: never edit.
 
-2. **Build the client from the interfaces.** One `@Configuration` in `config` (e.g. `CatalogInventoryClientConfiguration`)
-   that binds `arcadia.clients.catalog-inventory.*` (already in `application.yml`) and exposes the generated interface as a
-   bean:
+2. **`config.CatalogInventoryClientConfiguration`** binds `arcadia.clients.catalog-inventory.*` and builds a
+   `RestClient` (basic auth) proxied as the generated `InventoryApi`.
 
-   ```java
-   RestClient restClient = RestClient.builder()
-       .baseUrl(props.baseUrl())                      // ${CATALOG_INVENTORY_URL:http://localhost:8102/api}
-       .requestInterceptor(new BasicAuthenticationInterceptor(props.username(), props.password()))
-       .build();
-   HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient)).build();
-   return factory.createClient(InventoryApi (the name depends on the tag).class);
-   ```
+3. **Adapter.** `infrastructure.inventory.InventoryClientRestAdapter` implements the outbound port
+   `core.outbound.inventory.InventoryClient` over `InventoryApi`, mapping DTOs with MapStruct (`InventoryClientMapper`).
+   Each outcome the flow names maps to the port's result; other HTTP errors are technical failures (exception).
 
-   (Or Spring Boot 4 `@ImportHttpServices` + `spring.http.serviceclient.catalog-inventory.base-url`, if preferred; then move
-   the properties.)
-
-3. **Adapter for the outbound port.** The core calls Catalog Inventory through an outbound port in `core.outbound`
-   (the generated one, or one the board names). An adapter in `adapters` implements it with the generated interface
-   and maps DTOs with MapStruct. Map each response the flow names (`StockReservedResult`, `StockUnavailableResult`, `StockReservationConfirmedResult`, `StockReservationNotHeldResult`) to the port's result; HTTP errors
-   other than those are technical failures.
-
-4. **Tests.** The adapter is tested against a stub of the contract (WireMock, or MockRestServiceServer). The core
-   tests keep using an in-memory fake of the port.
+4. **Tests.** `InventoryClientRestAdapterTest` (MockRestServiceServer). Core tests use the in-memory `InventoryClientStub`.
 
 ## Runtime
 
