@@ -46,14 +46,14 @@ Versions are managed in `pom.xml` (`<properties>` and the Spring Boot parent); t
 | Area | Technology | Version |
 |---|---|---|
 | Language | Java | 25 |
-| Framework | Spring Boot | 4.1.x |
+| Framework | Spring Boot | 4.2.x |
 | Persistence | Spring Data JPA + PostgreSQL | (Boot managed) |
-| Messaging | Spring Cloud Stream + Kafka, Avro + Schema Registry | 2025.1.x, Avro 1.11.x |
-| Architecture | Clean hexagonal layout + ArchUnit | 1.4.x |
+| Messaging | Spring Cloud Stream + Kafka, Avro + Schema Registry | 2026.0.x, Avro 1.11.x |
+| Architecture | Clean hexagonal layout + ArchUnit | 1.5.x |
 | Security | Spring Security | (Boot managed) |
-| API docs | springdoc-openapi (SwaggerUI) | 2.8.x |
+| API docs | springdoc-openapi (SwaggerUI) | 3.2.x |
 | Mapping / boilerplate | MapStruct, Lombok | 1.6.x |
-| Code generation | ZenWave SDK, openapi-generator-maven-plugin | 2.8.x, 7.17.x |
+| Code generation | ZenWave SDK, openapi-generator-maven-plugin | 2.8.x, 7.28.x |
 | Testing | JUnit 5, Spring Boot Test, Testcontainers, ArchUnit, JaCoCo | |
 | Formatting | Spotless + Palantir Java Format, spring-javaformat | |
 
