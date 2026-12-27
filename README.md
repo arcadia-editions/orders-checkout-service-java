@@ -1,5 +1,14 @@
 # Arcadia Editions - Orders Checkout Service (Java)
 
+> [!IMPORTANT]
+> **The application was not built from the new specs, and it stays at the tag `website-docs/2026-12`.** To work with it, take the specs at the tags of this table, not at `main`. The implementation that is adapted to the new specs is [arcadia-editions-modulith-service-kotlin](https://github.com/arcadia-editions/arcadia-editions-modulith-service-kotlin).
+
+## Which specs it was built from
+
+| Code | Models and contracts | APIs it consumes | Flow | Event models |
+|---|---|---|---|---|
+| [`website-docs/2026-12`](https://github.com/arcadia-editions/orders-checkout-service-java/tree/website-docs/2026-12) | `orders-checkout-api` [`release/service-all/v0.2.0`](https://github.com/arcadia-editions/orders-checkout-api/tree/release/service-all/v0.2.0) | `catalog-inventory-api` [`release/service-all/v0.2.0`](https://github.com/arcadia-editions/catalog-inventory-api/tree/release/service-all/v0.2.0) | `arcadia-editions-architecture` [`baseline/place-order-flow-5`](https://github.com/arcadia-editions/arcadia-editions-architecture/tree/baseline/place-order-flow-5) | none |
+
 The orders checkout bounded context as a standalone Java + Spring Boot microservice: clean hexagonal layout, PostgreSQL, Kafka with Avro events (Spring Cloud Stream). Created from the ZenWave java archetype; the code is generated from the domain model and the API contracts in [orders-checkout-api](https://github.com/arcadia-editions/orders-checkout-api) with the ZenWave SDK.
 
 > [!NOTE]
